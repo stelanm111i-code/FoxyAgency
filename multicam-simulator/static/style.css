@@ -1,0 +1,775 @@
+/* ==========================================================================
+   foxyagency — Premium Dark Theme Style System
+   ========================================================================== */
+
+:root {
+    --bg-main: #0e0e10;
+    --bg-panel: #18181c;
+    --bg-card: #222228;
+    --bg-card-hover: #2d2d35;
+    
+    --accent-orange: #ff6f00;
+    --accent-orange-glow: rgba(255, 111, 0, 0.4);
+    --accent-green: #00e676;
+    --accent-green-glow: rgba(0, 230, 118, 0.3);
+    
+    --text-primary: #f5f6fa;
+    --text-secondary: #9aa0b0;
+    --text-muted: #5e6472;
+    
+    --border-color: #2b2b35;
+    --border-glow: rgba(255, 111, 0, 0.15);
+    
+    --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Orbitron', monospace;
+    
+    --header-height: 60px;
+    --tabs-height: 50px;
+    --bottom-height: 240px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-panel);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-orange);
+}
+
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========================================================================
+   Header Style
+   ========================================================================== */
+
+.app-header {
+    height: var(--header-height);
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--accent-orange);
+    text-shadow: 0 0 12px var(--accent-orange-glow);
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.logo-text span {
+    color: var(--accent-orange);
+    text-shadow: 0 0 10px var(--accent-orange-glow);
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-indicator.online {
+    background-color: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+}
+
+.status-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.header-divider {
+    height: 20px;
+    width: 1px;
+    background-color: var(--border-color);
+    margin: 0 8px;
+}
+
+.time-display {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text-primary);
+    font-weight: 700;
+    min-width: 90px;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Tabs Bar (Camera Selectors)
+   ========================================================================== */
+
+.tabs-bar-container {
+    height: var(--tabs-height);
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 10px;
+}
+
+.tabs-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    overflow-x: auto;
+    height: 100%;
+    padding-top: 8px;
+    flex: 1;
+}
+
+/* Hide horizontal scrollbar but keep functionality */
+.tabs-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.camera-tab {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    user-select: none;
+    height: 38px;
+    min-width: 120px;
+    justify-content: space-between;
+    position: relative;
+}
+
+.camera-tab:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+}
+
+.camera-tab.active {
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+    border-color: var(--accent-orange);
+    box-shadow: 0 -4px 10px var(--border-glow);
+}
+
+.camera-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--bg-card);
+    z-index: 5;
+}
+
+.tab-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.tab-input-edit {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--accent-orange);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    outline: none;
+    padding: 0;
+}
+
+.close-tab-btn {
+    opacity: 0.3;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s ease;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30%;
+}
+
+.close-tab-btn:hover {
+    opacity: 1;
+    color: #ff1744;
+    background-color: rgba(255, 23, 68, 0.1);
+}
+
+.add-tab-btn {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+}
+
+.add-tab-btn:hover {
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: var(--text-primary);
+    box-shadow: 0 0 10px var(--accent-orange-glow);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Center Viewport (Preview Screen)
+   ========================================================================== */
+
+.main-viewport {
+    flex: 1;
+    background-color: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.preview-container {
+    width: 100%;
+    max-width: 960px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: #050507;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* CCTV Overlays */
+.video-overlay {
+    position: absolute;
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border-radius: 4px;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+.video-overlay.top-left {
+    top: 15px;
+    left: 15px;
+}
+
+.video-overlay.top-right {
+    top: 15px;
+    right: 15px;
+    background-color: transparent;
+    border: none;
+}
+
+.video-overlay.bottom-left {
+    bottom: 15px;
+    left: 15px;
+}
+
+.video-overlay.bottom-right {
+    bottom: 15px;
+    right: 15px;
+}
+
+.overlay-cam-name {
+    font-weight: 700;
+}
+
+.rec-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green-glow);
+}
+
+.rec-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-green);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+.rec-label {
+    font-weight: 900;
+    color: var(--accent-green);
+    font-size: 11px;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+.resolution-badge {
+    color: var(--text-secondary);
+}
+
+.standby-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(14, 14, 16, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    transition: opacity 0.3s ease;
+}
+
+.standby-content {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.loader-icon {
+    font-size: 40px;
+    color: var(--accent-orange);
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px var(--accent-orange-glow);
+}
+
+.standby-content p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Toolbar under video preview */
+.preview-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+}
+
+.control-group {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+    border-color: var(--text-muted);
+}
+
+.control-btn.active {
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #fff;
+    box-shadow: 0 0 8px var(--accent-orange-glow);
+}
+
+.feed-details-text {
+    font-size: 13px;
+    display: flex;
+    gap: 6px;
+}
+
+.feed-details-text .label {
+    color: var(--text-secondary);
+}
+
+.feed-details-text .value {
+    color: var(--accent-orange);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Bottom Panel (Playlist Only)
+   ========================================================================== */
+
+.bottom-panel {
+    height: var(--bottom-height);
+    background-color: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+}
+
+.panel-header {
+    height: 40px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    padding-left: 20px;
+}
+
+.panel-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid transparent;
+    cursor: default;
+}
+
+.panel-tab.active {
+    color: var(--accent-orange);
+    border-bottom-color: var(--accent-orange);
+}
+
+.playlist-container {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.playlist-grid {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+}
+
+/* Playlist Card */
+.playlist-card {
+    width: 200px;
+    height: 140px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.playlist-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-orange);
+    box-shadow: 0 5px 15px rgba(255, 111, 0, 0.15);
+}
+
+.playlist-card.active {
+    border-color: var(--accent-green);
+    box-shadow: 0 5px 15px var(--accent-green-glow);
+}
+
+.playlist-thumb {
+    width: 100%;
+    height: 100px;
+    background-color: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.playlist-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.playlist-card-title {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Active Badge inside card */
+.active-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: var(--accent-green);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+/* Add video card styling */
+.playlist-card.add-card {
+    border-style: dashed;
+    border-width: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+}
+
+.playlist-card.add-card:hover {
+    background-color: rgba(255, 111, 0, 0.03);
+}
+
+.add-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-secondary);
+}
+
+.add-card-content i {
+    font-size: 28px;
+}
+
+.add-card-content span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.playlist-card.add-card:hover .add-card-content {
+    color: var(--accent-orange);
+}
+
+/* ==========================================================================
+   Custom Confirm Modal
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    width: 450px;
+    max-width: 90%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    transform: translateY(30px);
+    transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.modal-backdrop.open .modal-box {
+    transform: translateY(0);
+}
+
+.modal-header {
+    background-color: rgba(255, 23, 68, 0.05);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ff1744;
+}
+
+.warning-icon {
+    font-size: 20px;
+}
+
+.modal-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.modal-body p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.warning-subtext {
+    font-size: 12px !important;
+    color: var(--text-secondary);
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.cancel-btn {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.cancel-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+}
+
+.confirm-btn {
+    background-color: #ff1744;
+    color: #fff;
+}
+
+.confirm-btn:hover {
+    background-color: #d50000;
+    box-shadow: 0 0 10px rgba(255, 23, 68, 0.4);
+}

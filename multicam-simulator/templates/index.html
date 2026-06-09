@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>foxyagency — Multicam CCTV Simulator</title>
+    <!-- Google Fonts for sleek premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-square-rss logo-icon"></i>
+                <h1 class="logo-text">foxy<span>agency</span></h1>
+            </div>
+            <div class="status-bar">
+                <span class="status-indicator online"></span>
+                <span class="status-text">СИСТЕМА АКТИВНА</span>
+                <div class="header-divider"></div>
+                <div class="time-display" id="system-time">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- CAMERA TABS BAR -->
+        <div class="tabs-bar-container">
+            <div class="tabs-bar" id="camera-tabs">
+                <!-- Tabs will be rendered here dynamically by app.js -->
+            </div>
+            <button class="add-tab-btn" id="btn-add-camera" title="Добавить камеру (макс. 9)">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- MAIN VIEWPORT (CENTER) -->
+        <main class="main-viewport">
+            <div class="preview-container">
+                <div class="video-wrapper">
+                    <!-- The MJPEG video feed stream -->
+                    <img id="preview-image" src="" alt="Подключение к камере..." class="preview-img">
+                    
+                    <!-- Overlay overlay elements -->
+                    <div class="video-overlay top-left">
+                        <span class="overlay-cam-name" id="overlay-camera-name">КАМЕРА 01</span>
+                    </div>
+                    <div class="video-overlay top-right">
+                        <div class="rec-indicator" id="overlay-rec-indicator">
+                            <span class="rec-dot"></span>
+                            <span class="rec-label">LIVE</span>
+                        </div>
+                    </div>
+                    <div class="video-overlay bottom-left">
+                        <span id="overlay-time-stamp">2026-06-09 00:00:00</span>
+                    </div>
+                    <div class="video-overlay bottom-right">
+                        <span class="resolution-badge">1280x720 | 30 FPS</span>
+                    </div>
+                    
+                    <!-- Standby overlay for when the feed is loading or errored -->
+                    <div class="standby-overlay" id="standby-overlay">
+                        <div class="standby-content">
+                            <i class="fa-solid fa-circle-notch fa-spin loader-icon"></i>
+                            <p>Инициализация видеопотока...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick controls directly under preview -->
+                <div class="preview-controls">
+                    <div class="control-group">
+                        <button class="control-btn active" id="btn-play-status" title="Воспроизведение">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="control-btn" id="btn-stop-stream" title="Остановить поток">
+                            <i class="fa-solid fa-stop"></i>
+                        </button>
+                    </div>
+                    <div class="feed-details-text">
+                        <span class="label">Текущий файл:</span>
+                        <span class="value" id="current-playing-filename">Нет трансляции</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- BOTTOM PANEL (PLAYLIST ONLY) -->
+        <section class="bottom-panel">
+            <div class="panel-header">
+                <div class="panel-tab active">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Плейлист</span>
+                </div>
+            </div>
+            
+            <div class="playlist-container">
+                <div class="playlist-grid" id="playlist-grid">
+                    <!-- Playlist cards will be rendered dynamically by app.js -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL DIALOG -->
+    <div class="modal-backdrop" id="confirm-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <i class="fa-solid fa-circle-exclamation warning-icon"></i>
+                <h2>Подтверждение удаления</h2>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите закрыть вкладку <strong id="modal-cam-name">"Новая 1"</strong>?</p>
+                <p class="warning-subtext">Трансляция на соответствующую виртуальную веб-камеру Windows будет немедленно остановлена.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" id="btn-modal-cancel">Отмена</button>
+                <button class="modal-btn confirm-btn" id="btn-modal-confirm">Да, закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
